@@ -1,6 +1,6 @@
 # Social Life Simulator
 
-A Java multi-agent simulation developed for my final project.
+A Java multi-agent simulation for my final project.
 
 ## Project Overview
 
