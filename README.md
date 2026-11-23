@@ -14,7 +14,7 @@ The simulation explores how individual decisions and social interactions can pro
 
 ## Simulation Features
 
-# Planned features:
+### Planned features:
 
 - 2D grid-based environment
 - Autonomous human agents
