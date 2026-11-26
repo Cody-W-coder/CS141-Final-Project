@@ -5,6 +5,8 @@ public class Main{
 		World world = new World();
 		
 		world.createPeople(20);
+		
+		world.createPlaces(5);
 
 		System.out.println("Population: " + world.people.size());
 		
@@ -24,5 +26,15 @@ public class Main{
 		
 		System.out.println("Social Life Simulator");
 		System.out.println("New world successfully created!");
+		
+		System.out.println("\nPopular Places:");
+
+		for (int i = 0; i < world.places.size(); i++) {
+
+		    PopularPlace place = world.places.get(i);
+
+		    System.out.println("Place " + (i + 1) + ": X = " + place.x + ", Y = " + place.y
+		            + ", Popularity = " + place.popularity);
+		}
 	}
 }
