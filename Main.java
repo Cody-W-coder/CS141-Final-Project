@@ -7,6 +7,10 @@ public class Main{
 		world.createPeople(20);
 		
 		world.createPlaces(5);
+		
+		world.movePeople();
+		
+		world.displayGrid();
 
 		System.out.println("Population: " + world.people.size());
 		
@@ -37,4 +41,5 @@ public class Main{
 		            + ", Popularity = " + place.popularity);
 		}
 	}
+	
 }
