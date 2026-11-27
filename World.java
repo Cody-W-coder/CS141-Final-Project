@@ -29,6 +29,7 @@ public class World {
         people = new ArrayList<Person>();
         
         places = new ArrayList<PopularPlace>();
+        
     }
 
  // Creates People 
@@ -155,5 +156,26 @@ public void displayGrid() {
     }
 }
 
+public int calculateDistance(Person person, PopularPlace place) {
+	
+	int horizontalDistance = Math.abs(person.x - place.x);
+	int verticalDistance = Math.abs(person.y - place.y);
+	
+	return horizontalDistance + verticalDistance;
+}
+
+public PopularPlace findNearestPlace(Person person) {
+	PopularPlace nearestPlace = places.get(0);
+	int nearestDistance = calculateDistance(person, nearestPlace);
+	for (int i = 1; i < places.size(); i++) {
+		PopularPlace currentPlace = places.get(i);
+		int currentDistance = calculateDistance(person, currentPlace);
+		if (currentDistance < nearestDistance) {
+			nearestPlace = currentPlace;
+			nearestDistance = currentDistance;
+		}
+	}
+	return nearestPlace;
+}
 
 }
