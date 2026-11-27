@@ -8,10 +8,27 @@ public class Main{
 		
 		world.createPlaces(5);
 		
-		world.movePeople();
+		System.out.println("Social Life Simulator by Cody Williams");
+		System.out.println();
 		
-		world.displayGrid();
+		System.out.println("P = Person | * = Popular Place | . = Empty");
+		
+		System.out.println("------------------------");
+		
+		for (int turn = 1; turn <= 5; turn++) {
 
+		    System.out.println("\nTurn " + turn);
+
+		    System.out.println();
+		    
+		    world.movePeople();
+
+		    world.displayGrid();
+
+		}
+		
+		System.out.println("------------------------");
+		
 		System.out.println("Population: " + world.people.size());
 		
 		for (int i = 0; i < world.people.size(); i++) {
