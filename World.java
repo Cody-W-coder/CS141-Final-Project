@@ -87,4 +87,73 @@ public void createPlaces(int numberOfPlaces) {
         grid[y][x] = 2;
     }
 }
+
+public void movePeople() {
+	
+	Random random = new Random();
+
+	for (int i = 0; i < people.size(); i++) {
+
+	    Person person = people.get(i);
+	    
+	    int direction = random.nextInt(4);
+	    
+	    int newX = person.x;
+	    int newY = person.y;
+	    
+	    if (direction == 0) {
+	        newY--;
+
+	    } else if (direction == 1) {
+	        newY++;
+
+	    } else if (direction == 2) {
+	        newX--;
+
+	    } else if (direction == 3) {
+	        newX++;
+	    }
+	    
+	    if (newX >= 0 && newX < width && newY >= 0 && newY < height
+	            && grid[newY][newX] == 0) {
+	    	
+	    	grid[person.y][person.x] = 0;
+
+	    	person.x = newX;
+	    	person.y = newY;
+
+	    	grid[newY][newX] = 1;
+
+	    }
+
+	}
+	
+
+}
+
+public void displayGrid() {
+
+    for (int y = 0; y < height; y++) {
+
+        for (int x = 0; x < width; x++) {
+        	
+
+            if (grid[y][x] == 0) {
+                System.out.print(". ");
+
+            } else if (grid[y][x] == 1) {
+                System.out.print("P ");
+
+            } else if (grid[y][x] == 2) {
+                System.out.print("* ");
+            }
+
+        }
+        
+        System.out.println();
+        
+    }
+}
+
+
 }
