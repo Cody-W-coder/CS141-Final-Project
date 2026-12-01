@@ -178,4 +178,27 @@ public PopularPlace findNearestPlace(Person person) {
 	return nearestPlace;
 }
 
+public int chooseDirection(Person person) {
+	
+	PopularPlace target = findNearestPlace(person);
+	
+	if (target.x > person.x) {
+	    return 3;
+	}
+	if (target.x < person.x) {
+	    return 2;
+	}
+	
+	if (target.y > person.y) {
+	    return 1;
+	}
+
+	if (target.y < person.y) {
+	    return 0;
+	}
+	
+	return -1;
+}
+
+
 }
