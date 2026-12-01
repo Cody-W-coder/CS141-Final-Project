@@ -22,7 +22,10 @@ public class Main{
 		    System.out.println();
 		    
 		    world.movePeople();
-
+		    
+		    world.updateHappiness();
+		    System.out.println("Average Happiness: " + world.calculateAverageHappiness() + "%");
+		    
 		    world.displayGrid();
 
 		}
