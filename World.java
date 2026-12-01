@@ -90,46 +90,58 @@ public void createPlaces(int numberOfPlaces) {
 }
 
 public void movePeople() {
+
+    Random random = new Random();
+
+    for (int i = 0; i < people.size(); i++) {
+
+        Person person = people.get(i);
+
+        int direction = chooseDirection(person);
+
+        if (direction == -1) {
+            continue;
+        }
+
+        boolean moved = attemptMove(person, direction);
+
+        if (!moved) {
+            int randomDirection = random.nextInt(4);
+            attemptMove(person, randomDirection);
+        }
+    }
+}
+
+public boolean attemptMove(Person person, int direction) {
 	
-	Random random = new Random();
-
-	for (int i = 0; i < people.size(); i++) {
-
-	    Person person = people.get(i);
-	    
-	    int direction = random.nextInt(4);
-	    
-	    int newX = person.x;
-	    int newY = person.y;
-	    
-	    if (direction == 0) {
-	        newY--;
-
-	    } else if (direction == 1) {
-	        newY++;
-
-	    } else if (direction == 2) {
-	        newX--;
-
-	    } else if (direction == 3) {
-	        newX++;
-	    }
-	    
-	    if (newX >= 0 && newX < width && newY >= 0 && newY < height
-	            && grid[newY][newX] == 0) {
-	    	
-	    	grid[person.y][person.x] = 0;
-
-	    	person.x = newX;
-	    	person.y = newY;
-
-	    	grid[newY][newX] = 1;
-
-	    }
-
+	int newX = person.x;
+	int newY = person.y;
+	
+	if (direction == 0) {
+	    newY--;
+	} else if (direction == 1) {
+	    newY++;
+	} else if (direction == 2) {
+	    newX--;
+	} else if (direction == 3) {
+	    newX++;
 	}
 	
+	if (newX >= 0 && newX < width && newY >= 0 && newY < height
+            && grid[newY][newX] == 0) {
 
+        grid[person.y][person.x] = 0;
+
+        person.x = newX;
+        person.y = newY;
+
+        grid[newY][newX] = 1;
+
+        return true;
+    }
+
+    return false;
+	
 }
 
 public void displayGrid() {
