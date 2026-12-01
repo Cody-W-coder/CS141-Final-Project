@@ -24,9 +24,19 @@ public class Main{
 		    world.movePeople();
 		    
 		    world.updateHappiness();
+		    
+		    world.updatePopularity();
+		    
 		    System.out.println("Average Happiness: " + world.calculateAverageHappiness() + "%");
 		    
 		    world.displayGrid();
+		    
+		    System.out.println("\nPopular Place Stats:");
+
+		    for (int i = 0; i < world.places.size(); i++) {
+		        PopularPlace place = world.places.get(i);
+		        System.out.println("Place " + (i + 1) + ": Popularity = " + place.popularity);
+		    }
 
 		}
 		
