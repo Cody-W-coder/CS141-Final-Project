@@ -176,15 +176,8 @@ public void updatePopularity() {
 	for (int i = 0; i < places.size(); i++) {
 	    PopularPlace place = places.get(i);
 	    int change = random.nextInt(5) - 2;
-	    place.popularity += change;
 	    
-	    if (place.popularity > 100) {
-	        place.popularity = 100;
-	    }
-
-	    if (place.popularity < 0) {
-	        place.popularity = 0;
-	    }
+	    place.changePopularity(change); // Moved some of the code that was here to PopularPlace ;D
 	}
 }
 
