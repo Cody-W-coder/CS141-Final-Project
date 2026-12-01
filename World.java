@@ -144,6 +144,43 @@ public boolean attemptMove(Person person, int direction) {
 	
 }
 
+public void updateHappiness() {
+	for (int i = 0; i < people.size(); i++) {
+
+	    Person person = people.get(i);
+	    
+	    PopularPlace nearestPlace = findNearestPlace(person);
+	    int distance = calculateDistance(person, nearestPlace);
+	    
+	    if (distance <= 2) {
+	        person.happiness += 5;
+	    } else {
+	        person.happiness -= 2;
+	    }
+	    
+	    if (person.happiness > 100) {
+	        person.happiness = 100;
+	    }
+
+	    if (person.happiness < 0) {
+	        person.happiness = 0;
+	    }
+
+	}
+}
+
+public int calculateAverageHappiness() {
+	
+	int totalHappiness = 0;
+	
+	for (int i = 0; i < people.size(); i++) {
+	    Person person = people.get(i);
+	    totalHappiness += person.happiness;
+	}
+	
+	return totalHappiness / people.size();
+}
+
 public void displayGrid() {
 
     for (int y = 0; y < height; y++) {
